@@ -1,0 +1,13 @@
+#!/bin/bash
+# Opcional: instala Waydroid (apps Android). Requiere internet y 8 GB de RAM recomendados.
+set -e
+[ "$EUID" -eq 0 ] || exec sudo "$0" "$@"
+modprobe binder_linux || { echo "Este kernel no ofrece binder"; exit 1; }
+curl -fsSL https://repo.waydro.id/waydroid.gpg -o /usr/share/keyrings/waydroid.gpg
+echo "deb [signed-by=/usr/share/keyrings/waydroid.gpg] https://repo.waydro.id/ bookworm main" > /etc/apt/sources.list.d/waydroid.list
+apt-get update
+apt-get install -y waydroid weston
+waydroid init
+systemctl enable --now waydroid-container
+echo "Listo. Como usuario androos, en X: weston &  y luego"
+echo "WAYLAND_DISPLAY=wayland-1 waydroid show-full-ui"

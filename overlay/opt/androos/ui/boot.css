@@ -1,0 +1,7 @@
+body,button,input,textarea{font-family:Inter,system-ui,sans-serif}
+#boot{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#151233;color:#f6f3ff;transition:opacity .4s,transform .4s,visibility .4s}
+#boot.off{opacity:0;transform:scale(1.08);visibility:hidden}
+#boot h1{font-size:56px;font-weight:700}
+.cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.cards button{width:140px;height:130px;background:#27214f;border-radius:20px}
+.cards i{display:block;font-style:normal;font-size:40px;color:#ff8a3d}

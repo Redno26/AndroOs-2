@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AndroOS</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="boot.css">
+</head>
+<body>
+<header id="bar">
+  <time id="hora"></time>
+  <span class="sp"></span>
+  <span id="red"></span><span id="bat"></span>
+  <button id="bRec" aria-label="Apps recientes"></button>
+  <button id="bCC" aria-label="Centro de control"></button>
+</header>
+<main id="home">
+  <div id="grid" class="grid"></div>
+  <button id="bDrawer" class="pill">Todas las apps</button>
+  <nav id="dock"></nav>
+</main>
+<section id="drawer" class="layer">
+  <input id="q" type="search" placeholder="Buscar apps">
+  <div id="all" class="grid"></div>
+  <button class="pill" data-close="drawer">Cerrar</button>
+</section>
+<section id="win" class="layer">
+  <div class="title"><h2 id="wname"></h2><button id="bMin">Inicio</button></div>
+  <div id="wbody"></div>
+</section>
+<section id="recents" class="layer"></section>
+<aside id="cc" class="layer">
+  <label>Brillo<input id="bri" type="range" min="30" max="100" value="100"></label>
+  <label>Volumen<input id="vol" type="range" min="0" max="100" value="60"></label>
+  <button id="bTheme" class="pill">Modo claro u oscuro</button>
+  <button class="pill" data-power="reboot">Reiniciar</button>
+  <button class="pill" data-power="poweroff">Apagar</button>
+</aside>
+<section id="lock" tabindex="0">
+  <div id="big"></div><div id="date"></div>
+  <p>Desliza hacia arriba o haz clic</p>
+</section>
+<section id="boot">
+  <h1>AndroOS</h1>
+  <p id="count" role="status"></p>
+  <div class="cards">
+    <button data-b="start"><i></i>Iniciar</button>
+    <button data-b="info"><i></i>Mi equipo</button>
+    <button data-b="theme"><i></i>Tema</button>
+    <button data-b="reboot"><i></i>Reiniciar</button>
+    <button data-b="poweroff"><i></i>Apagar</button>
+  </div>
+  <p id="info"></p>
+</section>
+<div id="dim"></div>
+<script src="icons.js"></script><script src="app.js"></script><script src="extra.js"></script><script src="boot.js"></script>
+</body>
+</html>

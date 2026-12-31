@@ -1,0 +1,7 @@
+[Unit]
+Description=AndroOS servicios
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/androos-api
+Restart=always
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+#!/bin/sh
+command -v waydroid >/dev/null || { echo "Primero pulsa Activar Android y espera a que diga Listo"; exit 1; }
+pgrep -x weston >/dev/null || { weston --backend=x11-backend.so --socket=wayland-androos --width=1024 --height=700 >/dev/null 2>&1 & sleep 3; }
+export WAYLAND_DISPLAY=wayland-androos
+waydroid session start >/dev/null 2>&1 &
+for i in $(seq 60); do waydroid status | grep -q 'Session:.*RUNNING' && break; sleep 2; done
+if [ -n "$1" ]; then waydroid app install "$1" && echo "Instalación enviada" || exit 1; fi
+waydroid show-full-ui

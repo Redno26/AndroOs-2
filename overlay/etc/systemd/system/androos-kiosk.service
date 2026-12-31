@@ -1,0 +1,18 @@
+[Unit]
+Description=AndroOS interfaz
+After=plymouth-quit-wait.service systemd-user-sessions.service androos-api.service
+Wants=androos-api.service
+[Service]
+User=androos
+PAMName=login
+WorkingDirectory=/home/androos
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+TTYReset=yes
+UtmpIdentifier=tty1
+ExecStart=/usr/bin/startx /usr/local/bin/androos-session -- :0 vt1 -nolisten tcp
+Restart=always
+RestartSec=2
+[Install]
+WantedBy=multi-user.target

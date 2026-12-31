@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=AndroOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/androos
+ScriptFile=/usr/share/plymouth/themes/androos/androos.script
